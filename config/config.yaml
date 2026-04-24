@@ -1,0 +1,34 @@
+input:
+  product_file: data/raw/products.csv
+  description_file: data/raw/descriptions.docx
+
+target_product_ids:
+  - "12345"
+  - "67890"
+  - "ABCDE"
+
+
+output:
+  file: data/processed/output.csv
+  # Because we want to define the order of columns for our output, define default values for missing data, and specify default values for fields that don't have a direct source in the input data, we can use a schema to map and transform our data during the loading phase. This allows us to maintain a consistent structure for our output, even if the input data is incomplete or has different field names.
+  schema:
+    - name: ID
+      source: product_id
+
+    - name: Name
+      source: product_name
+
+    - name: Price
+      source: price
+      default: 0
+
+    - name: Description
+      source: description
+      default: "No description available"
+
+    - name: Currency
+      default: "CAD"
+
+
+
+  
